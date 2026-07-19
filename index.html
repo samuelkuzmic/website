@@ -237,7 +237,7 @@ if (url.includes("github.com/") && !url.includes("github.io")) {
 if (url.startsWith("file:///")) {
     frame.src = "about:blank";
     warning.style.display = "block";
-    warning.innerHTML = `Local File Preview Blocked by Browser Security Policy. <button id="warningBtn">Open File Globally</button>`;
+    warning.innerHTML = "Local File Preview Blocked by Browser Security Policy. <button id='warningBtn'>Open File Globally</button>";
     document.getElementById("warningBtn").onclick = function() { window.open(url, "_blank"); };
     return;
 }
@@ -313,10 +313,9 @@ sortedTags.forEach(function(tag) {
     wrapper.className = "saved-list-wrapper";
     
     // Header tag configuration mimicking native document markup nodes
-    let totalInGroup = groups[tag].length;
     let header = document.createElement("div");
     header.className = "group-title";
-    header.innerHTML = "<h3><b>" + tag.toUpperCase() + " (" + totalInGroup + ")</b></h3>";
+    header.innerHTML = "<h3><b>" + tag.toUpperCase() + "</b></h3>";
     wrapper.appendChild(header);
     
     let ol = document.createElement("ol");
